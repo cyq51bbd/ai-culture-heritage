@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI赋能民族优秀传统文化保护与传承</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🏮</span>
+                <span class="logo-text">AI文化传承</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#culture" class="nav-link">文化展示</a>
+                <a href="#museum" class="nav-link">虚拟博物馆</a>
+                <a href="#ai-chat" class="nav-link">AI问答</a>
+                <a href="#create" class="nav-link">内容创作</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">AI赋能民族优秀传统文化</h1>
+            <h2 class="hero-subtitle">保护与传承</h2>
+            <p class="hero-desc">运用人工智能技术，让传统文化焕发新生机</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="138">0</div>
+                    <div class="stat-label">非遗项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="56">0</div>
+                    <div class="stat-label">民族分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-label">文物数字化</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('culture')">探索传统文化</button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-wheel"></div>
+        </div>
+    </section>
+
+    <!-- 文化展示区域 -->
+    <section id="culture" class="culture-section">
+        <div class="section-header">
+            <h2 class="section-title">文化知识展示</h2>
+            <p class="section-desc">探索中华民族丰富多彩的传统文化</p>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">全部</button>
+            <button class="tab-btn" data-category="intangible">非物质文化遗产</button>
+            <button class="tab-btn" data-category="folk">民俗风情</button>
+            <button class="tab-btn" data-category="art">传统艺术</button>
+            <button class="tab-btn" data-category="craft">传统工艺</button>
+        </div>
+
+        <div class="culture-grid" id="cultureGrid">
+            <!-- 动态生成 -->
+        </div>
+    </section>
+
+    <!-- 虚拟博物馆区域 -->
+    <section id="museum" class="museum-section">
+        <div class="section-header">
+            <h2 class="section-title">虚拟博物馆</h2>
+            <p class="section-desc">沉浸式体验传统文化瑰宝</p>
+        </div>
+
+        <div class="museum-container">
+            <div class="museum-sidebar">
+                <div class="museum-menu">
+                    <div class="museum-nav-item active" data-hall="ceramics">
+                        <span class="nav-icon">🏺</span>
+                        <span>陶瓷艺术馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="painting">
+                        <span class="nav-icon">🎨</span>
+                        <span>书画展厅</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="bronze">
+                        <span class="nav-icon">🔔</span>
+                        <span>青铜器馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="embroidery">
+                        <span class="nav-icon">🧵</span>
+                        <span>刺绣工艺馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="architecture">
+                        <span class="nav-icon">🏛️</span>
+                        <span>古建筑馆</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="museum-content">
+                <div class="museum-hall" id="museumHall">
+                    <!-- 动态生成展品 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI问答区域 -->
+    <section id="ai-chat" class="chat-section">
+        <div class="section-header">
+            <h2 class="section-title">AI智能问答</h2>
+            <p class="section-desc">向AI提问，探索传统文化的奥秘</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-sidebar">
+                <button class="suggestion-btn" onclick="sendSuggestion('什么是中国的非物质文化遗产？')">
+                    <span class="suggestion-icon">💡</span>
+                    什么是中国的非物质文化遗产？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('介绍一下中国传统节日有哪些')">
+                    <span class="suggestion-icon">🎉</span>
+                    介绍一下中国传统节日有哪些
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('什么是丝绸之路？')">
+                    <span class="suggestion-icon">🐫</span>
+                    什么是丝绸之路？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('中国四大发明是什么？')">
+                    <span class="suggestion-icon">📜</span>
+                    中国四大发明是什么？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('传统书法有哪些流派？')">
+                    <span class="suggestion-icon">✒️</span>
+                    传统书法有哪些流派？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('中国茶文化有什么特色？')">
+                    <span class="suggestion-icon">🍵</span>
+                    中国茶文化有什么特色？
+                </button>
+            </div>
+
+            <div class="chat-main">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar ai">🤖</div>
+                        <div class="message-content">
+                            <p>您好！我是AI文化助手，很高兴为您服务。我可以帮您解答关于中国传统文化、非物质文化遗产、民俗风情等各种问题。请问有什么可以帮您的？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="请输入您的问题..." onkeypress="handleKeyPress(event)">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <span>发送</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容创作区域 -->
+    <section id="create" class="create-section">
+        <div class="section-header">
+            <h2 class="section-title">AI内容创作</h2>
+            <p class="section-desc">让AI助您创作富有传统文化特色的内容</p>
+        </div>
+
+        <div class="create-container">
+            <div class="create-options">
+                <div class="create-card active" data-type="poem">
+                    <div class="create-icon">📝</div>
+                    <h3>古诗创作</h3>
+                    <p>根据主题创作古典诗词</p>
+                </div>
+                <div class="create-card" data-type="story">
+                    <div class="create-icon">📖</div>
+                    <h3>故事创作</h3>
+                    <p>创作传统文化主题故事</p>
+                </div>
+                <div class="create-card" data-type="couplet">
+                    <div class="create-icon">🎋</div>
+                    <h3>对联生成</h3>
+                    <p>生成传统对联</p>
+                </div>
+                <div class="create-card" data-type="idiom">
+                    <div class="create-icon">🏮</div>
+                    <h3>成语解析</h3>
+                    <p>解析和解释成语含义</p>
+                </div>
+            </div>
+
+            <div class="create-workspace">
+                <div class="create-input-area">
+                    <label class="input-label">输入主题或关键词</label>
+                    <input type="text" class="create-input" id="createInput" placeholder="例如：春天、月亮、友情...">
+                </div>
+                <button class="create-btn" id="createBtn" onclick="generateContent()">
+                    <span class="btn-icon">✨</span>
+                    开始创作
+                </button>
+
+                <div class="create-output" id="createOutput">
+                    <div class="output-placeholder">
+                        <span class="placeholder-icon">🎨</span>
+                        <p>AI将在这里为您生成创作内容</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">关于我们</h3>
+                <p class="footer-text">致力于利用人工智能技术，保护和传承中华民族优秀传统文化。</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">联系方式</h3>
+                <p class="footer-text">邮箱: contact@ai-culture-heritage.com</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">版权信息</h3>
+                <p class="footer-text">© 2026 AI文化传承. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

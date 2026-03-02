@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI赋能民族优秀传统文化保护与传承</title>
+    <style>
+        /* ==================== 基础样式 ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #DAA520;
+            --accent-color: #CD853F;
+            --dark-bg: #2C1810;
+            --light-bg: #FFF8DC;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --white: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            color: var(--text-primary);
+            background: var(--light-bg);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Songti SC", "SimSun", "STSong", serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            outline: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ==================== 导航栏 ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            font-size: 1.8rem;
+        }
+
+        .logo-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ==================== 英雄区域 ==================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: linear-gradient(135deg, #2C1810 0%, #4A2C2A 50%, #6B4423 100%);
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="p" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23ffffff08"/></pattern></defs><rect fill="url(%23p)" width="100" height="100"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+            color: var(--white);
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #FFD700, #FFA500, #FF6347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3)); }
+            to { filter: drop-shadow(0 0 20px rgba(255, 165, 0, 0.6)); }
+        }
+
+        .hero-subtitle {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 3rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(218, 165, 32, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(218, 165, 32, 0.5);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scrollBounce 2s infinite;
+        }
+
+        .scroll-wheel {
+            width: 30px;
+            height: 50px;
+            border: 3px solid var(--white);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .scroll-wheel::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--white);
+            border-radius: 50%;
+            animation: scrollWheel 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        @keyframes scrollWheel {
+            0% { opacity: 1; top: 10px; }
+            100% { opacity: 0; top: 30px; }
+        }
+
+        /* ==================== 通用区域样式 ==================== */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* ==================== 文化展示区域 ==================== */
+        .culture-section {
+            background: var(--white);
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 2rem;
+            background: var(--light-bg);
+            color: var(--text-secondary);
+            border-radius: 30px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .tab-btn:hover,
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.3);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .culture-card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #eee;
+        }
+
+        .culture-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .culture-card-image {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .culture-card-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="cp" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M5 0 L10 5 L5 10 L0 5 Z" fill="%23ffffff10"/></pattern></defs><rect fill="url(%23cp)" width="100" height="100"/></svg>');
+        }
+
+        .culture-card-content {
+            padding: 1.5rem;
+        }
+
+        .culture-card-tag {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--light-bg);
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .culture-card-title {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .culture-card-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .culture-card-origin {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ==================== 虚拟博物馆 ==================== */
+        .museum-section {
+            background: linear-gradient(180deg, var(--dark-bg) 0%, #3D2418 100%);
+            color: var(--white);
+        }
+
+        .museum-section .section-title,
+        .museum-section .section-desc {
+            color: var(--white);
+        }
+
+        .museum-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 2rem;
+        }
+
+        .museum-sidebar {
+            width: 250px;
+            flex-shrink: 0;
+        }
+
+        .museum-menu {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: sticky;
+            top: 100px;
+        }
+
+        .museum-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 0.5rem;
+        }
+
+        .museum-nav-item:hover,
+        .museum-nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+        }
+
+        .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        .museum-content {
+            flex: 1;
+            min-height: 600px;
+        }
+
+        .museum-hall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .artifact-card {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .artifact-card:hover {
+            transform: scale(1.03);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .artifact-image {
+            height: 200px;
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .artifact-info {
+            padding: 1.5rem;
+        }
+
+        .artifact-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .artifact-dynasty {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0.5rem;
+        }
+
+        .artifact-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.5;
+        }
+
+        /* ==================== AI问答区域 ==================== */
+        .chat-section {
+            background: var(--white);
+        }
+
+        .chat-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 2rem;
+            height: 600px;
+        }
+
+        .chat-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            background: var(--light-bg);
+            border-radius: 16px;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        .suggestion-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--white);
+            border-radius: 12px;
+            text-align: left;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .suggestion-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .suggestion-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .chat-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: var(--light-bg);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 1rem;
+            max-width: 80%;
+        }
+
+        .message.ai-message {
+            align-self: flex-start;
+        }
+
+        .message.user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .message-avatar.ai {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: var(--white);
+        }
+
+        .message-avatar.user {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .message-content {
+            background: var(--white);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            line-height: 1.6;
+        }
+
+        .user-message .message-content {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: var(--white);
+            border-top: 1px solid #eee;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .send-btn {
+            padding: 1rem 2rem;
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .send-btn:hover {
+            background: var(--accent-color);
+        }
+
+        /* ==================== 内容创作区域 ==================== */
+        .create-section {
+            background: linear-gradient(180deg, var(--light-bg) 0%, #FFE4B5 100%);
+        }
+
+        .create-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .create-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .create-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow);
+        }
+
+        .create-card:hover,
+        .create-card.active {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .create-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .create-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .create-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .create-workspace {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .create-input-area {
+            margin-bottom: 2rem;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .create-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .create-input:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .create-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            color: var(--white);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(218, 165, 32, 0.4);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .create-output {
+            min-height: 300px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .output-placeholder {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .placeholder-icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .output-content {
+            width: 100%;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .poem-output {
+            text-align: center;
+            line-height: 2;
+        }
+
+        .poem-output p {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+
+        /* ==================== 页脚 ==================== */
+        .footer {
+            background: var(--dark-bg);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-title {
+            color: var(--white);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.7;
+        }
+
+        /* ==================== 响应式设计 ==================== */
+        @media (max-width: 1024px) {
+            .museum-container,
+            .chat-container {
+                flex-direction: column;
+            }
+
+            .museum-sidebar,
+            .chat-sidebar {
+                width: 100%;
+            }
+
+            .museum-menu {
+                position: relative;
+                top: 0;
+            }
+
+            .chat-main {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .culture-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .museum-hall {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 滚动条样式 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-icon">🏮</span>
+                <span class="logo-text">AI文化传承</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#culture" class="nav-link">文化展示</a>
+                <a href="#museum" class="nav-link">虚拟博物馆</a>
+                <a href="#ai-chat" class="nav-link">AI问答</a>
+                <a href="#create" class="nav-link">内容创作</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">AI赋能民族优秀传统文化</h1>
+            <h2 class="hero-subtitle">保护与传承</h2>
+            <p class="hero-desc">运用人工智能技术，让传统文化焕发新生机</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="138">0</div>
+                    <div class="stat-label">非遗项目</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="56">0</div>
+                    <div class="stat-label">民族分类</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="5000">0</div>
+                    <div class="stat-label">文物数字化</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('culture')">探索传统文化</button>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-wheel"></div>
+        </div>
+    </section>
+
+    <!-- 文化展示区域 -->
+    <section id="culture" class="culture-section">
+        <div class="section-header">
+            <h2 class="section-title">文化知识展示</h2>
+            <p class="section-desc">探索中华民族丰富多彩的传统文化</p>
+        </div>
+
+        <div class="category-tabs">
+            <button class="tab-btn active" data-category="all">全部</button>
+            <button class="tab-btn" data-category="intangible">非物质文化遗产</button>
+            <button class="tab-btn" data-category="folk">民俗风情</button>
+            <button class="tab-btn" data-category="art">传统艺术</button>
+            <button class="tab-btn" data-category="craft">传统工艺</button>
+        </div>
+
+        <div class="culture-grid" id="cultureGrid">
+            <!-- 动态生成 -->
+        </div>
+    </section>
+
+    <!-- 虚拟博物馆区域 -->
+    <section id="museum" class="museum-section">
+        <div class="section-header">
+            <h2 class="section-title">虚拟博物馆</h2>
+            <p class="section-desc">沉浸式体验传统文化瑰宝</p>
+        </div>
+
+        <div class="museum-container">
+            <div class="museum-sidebar">
+                <div class="museum-menu">
+                    <div class="museum-nav-item active" data-hall="ceramics">
+                        <span class="nav-icon">🏺</span>
+                        <span>陶瓷艺术馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="painting">
+                        <span class="nav-icon">🎨</span>
+                        <span>书画展厅</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="bronze">
+                        <span class="nav-icon">🔔</span>
+                        <span>青铜器馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="embroidery">
+                        <span class="nav-icon">🧵</span>
+                        <span>刺绣工艺馆</span>
+                    </div>
+                    <div class="museum-nav-item" data-hall="architecture">
+                        <span class="nav-icon">🏛️</span>
+                        <span>古建筑馆</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="museum-content">
+                <div class="museum-hall" id="museumHall">
+                    <!-- 动态生成展品 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI问答区域 -->
+    <section id="ai-chat" class="chat-section">
+        <div class="section-header">
+            <h2 class="section-title">AI智能问答</h2>
+            <p class="section-desc">向AI提问，探索传统文化的奥秘</p>
+        </div>
+
+        <div class="chat-container">
+            <div class="chat-sidebar">
+                <button class="suggestion-btn" onclick="sendSuggestion('什么是中国的非物质文化遗产？')">
+                    <span class="suggestion-icon">💡</span>
+                    什么是中国的非物质文化遗产？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('介绍一下中国传统节日有哪些')">
+                    <span class="suggestion-icon">🎉</span>
+                    介绍一下中国传统节日有哪些
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('什么是丝绸之路？')">
+                    <span class="suggestion-icon">🐫</span>
+                    什么是丝绸之路？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('中国四大发明是什么？')">
+                    <span class="suggestion-icon">📜</span>
+                    中国四大发明是什么？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('传统书法有哪些流派？')">
+                    <span class="suggestion-icon">✒️</span>
+                    传统书法有哪些流派？
+                </button>
+                <button class="suggestion-btn" onclick="sendSuggestion('中国茶文化有什么特色？')">
+                    <span class="suggestion-icon">🍵</span>
+                    中国茶文化有什么特色？
+                </button>
+            </div>
+
+            <div class="chat-main">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai-message">
+                        <div class="message-avatar ai">🤖</div>
+                        <div class="message-content">
+                            <p>您好！我是AI文化助手，很高兴为您服务。我可以帮您解答关于中国传统文化、非物质文化遗产、民俗风情等各种问题。请问有什么可以帮您的？</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <input type="text" class="chat-input" id="chatInput" placeholder="请输入您的问题..." onkeypress="handleKeyPress(event)">
+                    <button class="send-btn" onclick="sendMessage()">
+                        <span>发送</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 内容创作区域 -->
+    <section id="create" class="create-section">
+        <div class="section-header">
+            <h2 class="section-title">AI内容创作</h2>
+            <p class="section-desc">让AI助您创作富有传统文化特色的内容</p>
+        </div>
+
+        <div class="create-container">
+            <div class="create-options">
+                <div class="create-card active" data-type="poem">
+                    <div class="create-icon">📝</div>
+                    <h3>古诗创作</h3>
+                    <p>根据主题创作古典诗词</p>
+                </div>
+                <div class="create-card" data-type="story">
+                    <div class="create-icon">📖</div>
+                    <h3>故事创作</h3>
+                    <p>创作传统文化主题故事</p>
+                </div>
+                <div class="create-card" data-type="couplet">
+                    <div class="create-icon">🎋</div>
+                    <h3>对联生成</h3>
+                    <p>生成传统对联</p>
+                </div>
+                <div class="create-card" data-type="idiom">
+                    <div class="create-icon">🏮</div>
+                    <h3>成语解析</h3>
+                    <p>解析和解释成语含义</p>
+                </div>
+            </div>
+
+            <div class="create-workspace">
+                <div class="create-input-area">
+                    <label class="input-label">输入主题或关键词</label>
+                    <input type="text" class="create-input" id="createInput" placeholder="例如：春天、月亮、友情...">
+                </div>
+                <button class="create-btn" id="createBtn" onclick="generateContent()">
+                    <span class="btn-icon">✨</span>
+                    开始创作
+                </button>
+
+                <div class="create-output" id="createOutput">
+                    <div class="output-placeholder">
+                        <span class="placeholder-icon">🎨</span>
+                        <p>AI将在这里为您生成创作内容</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 class="footer-title">关于我们</h3>
+                <p class="footer-text">致力于利用人工智能技术，保护和传承中华民族优秀传统文化。</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">联系方式</h3>
+                <p class="footer-text">邮箱: contact@ai-culture-heritage.com</p>
+            </div>
+            <div class="footer-section">
+                <h3 class="footer-title">版权信息</h3>
+                <p class="footer-text">© 2026 AI文化传承. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==================== 文化数据 ====================
+        const cultureData = [
+            {
+                id: 1,
+                title: "京剧",
+                desc: "中国五大戏曲剧种之首，融合了唱、念、做、打等多种表演艺术形式，被誉为东方歌剧。",
+                category: "art",
+                icon: "🎭",
+                origin: "北京，清代中叶"
+            },
+            {
+                id: 2,
+                title: "剪纸",
+                desc: "中国最古老的民间艺术之一，用剪刀或刻刀在纸上剪刻花纹，寓意吉祥如意。",
+                category: "craft",
+                icon: "✂️",
+                origin: "汉代，全国各地"
+            },
+            {
+                id: 3,
+                title: "皮影戏",
+                desc: "用兽皮或纸板做成的人物剪影，在灯光照射下进行表演的民间戏剧艺术。",
+                category: "intangible",
+                icon: "🎪",
+                origin: "汉代，西北地区"
+            },
+            {
+                id: 4,
+                title: "端午节",
+                desc: "农历五月初五，为纪念爱国诗人屈原而设立的节日，有赛龙舟、吃粽子等习俗。",
+                category: "folk",
+                icon: "🐉",
+                origin: "春秋战国时期"
+            },
+            {
+                id: 5,
+                title: "中国书法",
+                desc: "以汉字为载体，用毛笔书写的艺术，包含楷、行、草、隶、篆五种字体。",
+                category: "art",
+                icon: "✒️",
+                origin: "商周时期"
+            },
+            {
+                id: 6,
+                title: "刺绣",
+                desc: "用针线在织物上绣制图案的传统工艺，苏绣、湘绣、粤绣、蜀绣并称四大名绣。",
+                category: "craft",
+                icon: "🧵",
+                origin: "春秋战国时期"
+            },
+            {
+                id: 7,
+                title: "昆曲",
+                desc: "中国最古老的剧种之一，被誉为百戏之祖，曲词典雅、唱腔婉转。",
+                category: "intangible",
+                icon: "🎵",
+                origin: "明代，江苏苏州"
+            },
+            {
+                id: 8,
+                title: "春节",
+                desc: "农历新年，中国最重要的传统节日，贴春联、放鞭炮、拜年、吃饺子等。",
+                category: "folk",
+                icon: "🧧",
+                origin: "上古时期"
+            },
+            {
+                id: 9,
+                title: "中国武术",
+                desc: "包含拳术、器械等多种形式的体育项目，强调内外兼修、强身健体。",
+                category: "intangible",
+                icon: "🥋",
+                origin: "上古时期"
+            },
+            {
+                id: 10,
+                title: "茶道",
+                desc: "烹茶饮茶的艺术，融合礼仪、哲学、美学，体现了中国文化的和谐之美。",
+                category: "folk",
+                icon: "🍵",
+                origin: "上古时期"
+            },
+            {
+                id: 11,
+                title: "泥塑",
+                desc: "用泥土塑制人物、动物、器物等造型，常用于节庆装饰和民间艺术创作。",
+                category: "craft",
+                icon: "🗿",
+                origin: "新石器时代"
+            },
+            {
+                id: 12,
+                title: "古琴艺术",
+                desc: "中国最古老的弹拨乐器，音色清越，琴文化内涵丰富，是文人雅士修身养性的方式。",
+                category: "intangible",
+                icon: "🎸",
+                origin: "商周时期"
+            }
+        ];
+
+        // ==================== 博物馆数据 ====================
+        const museumData = {
+            ceramics: [
+                { name: "青花瓷", dynasty: "元朝", icon: "🏺", desc: "中国陶瓷的代表性品种，蓝白相间，优雅素净。" },
+                { name: "唐三彩", dynasty: "唐朝", icon: "🎨", desc: "唐代低温釉陶器，色彩绚丽，造型生动。" },
+                { name: "汝窑", dynasty: "北宋", icon: "🫖", desc: "宋代五大名窑之首，釉色天青，如冰似玉。" },
+                { name: "官窑", dynasty: "北宋", icon: "🍶", desc: "专为宫廷烧制的瓷器，工艺精湛，品质极佳。" }
+            ],
+            painting: [
+                { name: "清明上河图", dynasty: "北宋", icon: "🖼️", desc: "张择端所绘，展现北宋都城汴京的繁华景象。" },
+                { name: "富春山居图", dynasty: "元朝", icon: "🏔️", desc: "黄公望所作，中国山水画的巅峰之作。" },
+                { name: "洛神赋图", dynasty: "东晋", icon: "👸", desc: "顾恺之根据曹植《洛神赋》所绘，线条流畅优美。" },
+                { name: "韩熙载夜宴图", dynasty: "南唐", icon: "🎭", desc: "顾闳中所绘，生动再现贵族夜宴场景。" }
+            ],
+            bronze: [
+                { name: "司母戊鼎", dynasty: "商朝", icon: "🔔", desc: "现存最大的青铜器，重达832.84公斤。" },
+                { name: "四羊方尊", dynasty: "商朝", icon: "🐑", desc: "商代青铜重器，四角各有一羊头，造型独特。" },
+                { name: "毛公鼎", dynasty: "西周", icon: "📜", desc: "西周晚期青铜器，铭文最长，史料价值极高。" },
+                { name: "曾侯乙编钟", dynasty: "战国", icon: "🎵", desc: "中国最早的青铜乐器，音域宽广，音色优美。" }
+            ],
+            embroidery: [
+                { name: "苏绣", dynasty: "春秋", icon: "🦋", desc: "以苏州为中心，图案秀丽，构思巧妙，绣工细致。" },
+                { name: "湘绣", dynasty: "春秋", icon: "🐅", desc: "以长沙为中心，构图严谨，色彩鲜明。" },
+                { name: "蜀绣", dynasty: "春秋", icon: "🐼", desc: "以成都为中心，针法严谨，片线光亮。" },
+                { name: "粤绣", dynasty: "春秋", icon: "🐦", desc: "以广州为中心，色彩富丽，构图饱满。" }
+            ],
+            architecture: [
+                { name: "故宫", dynasty: "明朝", icon: "🏛️", desc: "世界上现存规模最大的宫殿建筑群。" },
+                { name: "天坛", dynasty: "明朝", icon: "⭕", desc: "明清两代皇帝祭天祈年的场所，建筑宏伟。" },
+                { name: "莫高窟", dynasty: "前秦", icon: "🏯", desc: "世界文化遗产，壁画和雕塑艺术瑰宝。" },
+                { name: "孔庙", dynasty: "明朝", icon: "📚", desc: "祭祀孔子的庙宇，是中国传统文化的象征。" }
+            ]
+        };
+
+        // ==================== AI知识库 ====================
+        const aiKnowledgeBase = {
+            "非物质文化遗产": "中国非物质文化遗产是指各族人民世代相传并视为其文化遗产组成部分的各种传统文化表现形式，包括口头传统、表演艺术、社会风俗、礼仪节庆、有关自然界和宇宙的知识和实践、传统手工艺技能等。截至2024年，中国入选联合国教科文组织非物质文化遗产名录的项目共有43项，位居世界第一。",
+            "传统节日": "中国传统节日主要包括：春节（农历正月初一）、元宵节（正月十五）、龙抬头（二月初二）、清明节（公历4月5日前后）、端午节（五月初五）、七夕节（七月初七）、中元节（七月十五）、中秋节（八月十五）、重阳节（九月初九）、冬至节等。这些节日承载着丰富的文化内涵和民族记忆。",
+            "丝绸之路": "丝绸之路是古代连接中国与中亚、西亚及地中海地区的贸易要道，因以丝绸贸易为主而得名。陆上丝绸之路起于西汉都城长安（今西安），经甘肃、新疆，到中亚、西亚，并联结地中海各国。海上丝绸之路则从广州、泉州、宁波等港口出发，通往东南亚、南亚、阿拉伯半岛等地。丝绸之路不仅是贸易通道，更是文化交流的桥梁。",
+            "四大发明": "中国四大发明是指：造纸术（东汉蔡伦改进）、指南针（北宋）、火药（唐代）、活字印刷术（北宋毕昇）。这些发明对世界文明的发展产生了深远的影响，是中国古代科学技术的重要成就。",
+            "书法流派": "中国书法主要有以下流派：1. 王羲之父子（晋代）- 代表作《兰亭序》，行书典范；2. 欧阳询（唐代）- 欧体，楷书大家；3. 颜真卿（唐代）- 颜体，笔力雄浑；4. 柳公权（唐代）- 柳体，骨力遒劲；5. 苏轼（宋代）- 宋四家之首，豪放飘逸。",
+            "茶文化": "中国茶文化源远流长，包括茶叶的种植、制作、品饮等方面。主要茶类有绿茶（如龙井、碧螺春）、红茶（如祁门红茶）、乌龙茶（如铁观音、大红袍）、白茶（如白毫银针）、黑茶（如普洱茶）、黄茶（如君山银针）。茶道讲究'和、敬、清、寂'，体现了中国人对自然和谐之美的追求。"
+        };
+
+        // ==================== 内容创作模板 ====================
+        const createTemplates = {
+            poem: (keyword) => `
+                <div class="output-content poem-output">
+                    <p>${keyword}风起云飞扬，</p>
+                    <p>万里江山入梦长。</p>
+                    <p>古韵今声歌盛世，</p>
+                    <p>文化传承谱华章。</p>
+                    <div style="margin-top: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+                        <em>— AI以"${keyword}"为主题创作的七言绝句</em>
+                    </div>
+                </div>
+            `,
+            story: (keyword) => `
+                <div class="output-content">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">${keyword}的传说</h3>
+                    <p style="line-height: 2; text-indent: 2em;">
+                        很久很久以前，在中华大地上流传着许多关于${keyword}的动人故事。这些故事承载着先民们的智慧与情感，代代相传，成为传统文化的重要组成部分。
+                    </p>
+                    <p style="line-height: 2; text-indent: 2em;">
+                        古人们通过对${keyword}的描绘，表达了对美好生活的向往，对自然的敬畏，以及对道德品质的追求。这些传说不仅仅是神话，更是中华民族精神文化的基因密码。
+                    </p>
+                    <p style="line-height: 2; text-indent: 2em;">
+                        今天，我们继续传承这些故事，让${keyword}的文化内涵在新时代焕发出新的光彩，让更多人了解和热爱我们的传统文化。
+                    </p>
+                </div>
+            `,
+            couplet: (keyword) => `
+                <div class="output-content poem-output">
+                    <div style="font-size: 2rem; color: var(--primary-color); margin-bottom: 1rem;">
+                        <p>${keyword}迎春添喜气，</p>
+                        <p>文化传承谱新篇。</p>
+                    </div>
+                    <div style="font-size: 1.5rem; color: var(--secondary-color); margin: 1rem 0;">
+                        <p>—— AI创作春联</p>
+                    </div>
+                </div>
+            `,
+            idiom: (keyword) => `
+                <div class="output-content">
+                    <h3 style="color: var(--primary-color); margin-bottom: 1rem;">"${keyword}" 成语解析</h3>
+                    <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                        <p><strong>释义：</strong>这是一个富有文化内涵的成语，承载着深厚的历史文化底蕴，体现了中华民族的智慧结晶。</p>
+                    </div>
+                    <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 12px; margin-bottom: 1rem;">
+                        <p><strong>典故：</strong>该成语源自古代典籍或历史故事，经过千百年来的流传，已经成为汉语中不可或缺的表达方式。</p>
+                    </div>
+                    <div style="background: var(--light-bg); padding: 1.5rem; border-radius: 12px;">
+                        <p><strong>应用：</strong>在日常写作和口语中，可以用此成语来表达相关的含义，使语言更加生动、富有文采。</p>
+                    </div>
+                </div>
+            `
+        };
+
+        // ==================== 初始化 ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            initCultureGrid();
+            initMuseum();
+            initCreateSection();
+            initStatsAnimation();
+        });
+
+        // ==================== 导航 ====================
+        function initNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    scrollToSection(targetId);
+                });
+            });
+
+            window.addEventListener('scroll', () => {
+                const sections = document.querySelectorAll('section');
+                const scrollPosition = window.scrollY + 100;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    const sectionId = section.getAttribute('id');
+
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ==================== 文化展示 ====================
+        function initCultureGrid() {
+            renderCultureGrid('all');
+
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const category = btn.getAttribute('data-category');
+                    renderCultureGrid(category);
+                });
+            });
+        }
+
+        function renderCultureGrid(category) {
+            const grid = document.getElementById('cultureGrid');
+            const filteredData = category === 'all'
+                ? cultureData
+                : cultureData.filter(item => item.category === category);
+
+            grid.innerHTML = filteredData.map(item => `
+                <div class="culture-card" onclick="showCultureDetail(${item.id})">
+                    <div class="culture-card-image">
+                        ${item.icon}
+                    </div>
+                    <div class="culture-card-content">
+                        <span class="culture-card-tag">${getCategoryName(item.category)}</span>
+                        <h3 class="culture-card-title">${item.title}</h3>
+                        <p class="culture-card-desc">${item.desc}</p>
+                        <div class="culture-card-origin">
+                            <span>📍</span>
+                            <span>${item.origin}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getCategoryName(category) {
+            const names = {
+                intangible: '非物质文化遗产',
+                folk: '民俗风情',
+                art: '传统艺术',
+                craft: '传统工艺'
+            };
+            return names[category] || category;
+        }
+
+        function showCultureDetail(id) {
+            const item = cultureData.find(d => d.id === id);
+            if (item) {
+                alert(`${item.title}\n\n${item.desc}\n\n起源：${item.origin}`);
+            }
+        }
+
+        // ==================== 虚拟博物馆 ====================
+        function initMuseum() {
+            renderMuseumHall('ceramics');
+
+            const navItems = document.querySelectorAll('.museum-nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    navItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                    const hall = item.getAttribute('data-hall');
+                    renderMuseumHall(hall);
+                });
+            });
+        }
+
+        function renderMuseumHall(hall) {
+            const hallEl = document.getElementById('museumHall');
+            const artifacts = museumData[hall] || [];
+
+            hallEl.innerHTML = artifacts.map(item => `
+                <div class="artifact-card">
+                    <div class="artifact-image">
+                        ${item.icon}
+                    </div>
+                    <div class="artifact-info">
+                        <h3 class="artifact-name">${item.name}</h3>
+                        <p class="artifact-dynasty">${item.dynasty}</p>
+                        <p class="artifact-desc">${item.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== AI问答 ====================
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendSuggestion(question) {
+            document.getElementById('chatInput').value = question;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addMessage(response, 'ai');
+            }, 500);
+        }
+
+        function addMessage(content, type) {
+            const messagesEl = document.getElementById('chatMessages');
+            const avatar = type === 'ai' ? '🤖' : '👤';
+
+            const messageEl = document.createElement('div');
+            messageEl.className = `message ${type}-message`;
+            messageEl.innerHTML = `
+                <div class="message-avatar ${type}">${avatar}</div>
+                <div class="message-content">${content}</div>
+            `;
+
+            messagesEl.appendChild(messageEl);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function generateAIResponse(question) {
+            for (const [keyword, answer] of Object.entries(aiKnowledgeBase)) {
+                if (question.includes(keyword) || keyword.includes(question)) {
+                    return answer;
+                }
+            }
+
+            const defaultResponses = [
+                "这是一个很好的问题！传统文化博大精深，您可以询问关于非物质文化遗产、传统节日、丝绸之路、四大发明等话题。",
+                "我正在努力学习中，您可以尝试问我关于中国传统文化、艺术、民俗等方面的问题。",
+                "感谢您的提问！中国的文化瑰宝浩如烟海，您可以具体询问某一方面，如书法、戏曲、诗词等。",
+                "这个问题很有趣！我可以帮您解答关于中国传统文化的问题，例如传统节日、非物质文化遗产等。"
+            ];
+            return defaultResponses[Math.floor(Math.random() * defaultResponses.length)];
+        }
+
+        // ==================== 内容创作 ====================
+        let currentCreateType = 'poem';
+
+        function initCreateSection() {
+            const createCards = document.querySelectorAll('.create-card');
+            createCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    createCards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                    currentCreateType = card.getAttribute('data-type');
+                });
+            });
+        }
+
+        function generateContent() {
+            const input = document.getElementById('createInput');
+            const keyword = input.value.trim() || '文化';
+            const output = document.getElementById('createOutput');
+
+            output.innerHTML = `
+                <div class="output-placeholder">
+                    <span class="placeholder-icon" style="animation: spin 1s linear infinite;">⏳</span>
+                    <p>AI正在创作中...</p>
+                </div>
+            `;
+
+            setTimeout(() => {
+                const template = createTemplates[currentCreateType];
+                output.innerHTML = template(keyword);
+            }, 1000);
+        }
+
+        // ==================== 统计数字动画 ====================
+        function initStatsAnimation() {
+            const stats = document.querySelectorAll('.stat-number');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute('data-count'));
+                        animateNumber(entry.target, target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            stats.forEach(stat => observer.observe(stat));
+        }
+
+        function animateNumber(element, target) {
+            let current = 0;
+            const increment = target / 50;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString() + '+';
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 30);
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
